@@ -21,6 +21,7 @@
       <a href="#effects">효과</a>
       <a href="#lesson">레슨</a>
       <a href="#pricing">요금</a>
+      <a href="#play">경험하기</a>
       <a href="#visit">방문하기</a>
       <a href="http://comartsystem.iptime.org:3000/" class="nav-cta" target="_blank" rel="noopener noreferrer">기록보기</a>
     </nav>
@@ -41,7 +42,7 @@
         <h1>새로운 놀이 문화의<br />리듬을 깨우다</h1>
         <p class="hero-lead">스트레스 해소부터 인지 기능 향상까지, 완벽한 몰입의 공간</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#visit">지금 경험하기</a>
+          <a class="btn btn-primary" href="#play">지금 경험하기</a>
           <a class="btn btn-ghost" href="#concept">더 알아보기</a>
         </div>
       </div>
@@ -265,6 +266,35 @@
       </div>
     </section>
 
+    <section class="section play" id="play">
+      <div class="section-inner">
+        <p class="eyebrow">PLAY</p>
+        <h2>지금, 리듬을 경험하세요</h2>
+        <p class="section-lead">연습곡을 고르면 악보와 소리가 함께 재생됩니다.</p>
+        <div class="play-stage">
+          <div class="app-header">
+            <div class="beat">0</div>
+            <div class="ts">4/4</div>
+            <div class="title">연습곡을 불러오는 중</div>
+            <select id="midiSelect" class="file" aria-label="연습곡 선택"></select>
+            <button id="playBtn" class="play" type="button" disabled>&#9654; 재생</button>
+            <div class="bpm">
+              <span>BPM</span>
+              <div class="bpm-opts">
+                <button type="button" data-bpm="40">40</button>
+                <button type="button" data-bpm="60">60</button>
+                <button type="button" data-bpm="80">80</button>
+                <button type="button" data-bpm="100">100</button>
+              </div>
+            </div>
+          </div>
+          <div id="sheet-container">
+            <div id="output"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section visit" id="visit">
       <div class="section-inner visit-grid">
         <div>
@@ -301,5 +331,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="play.js"></script>
 </body>
 </html>

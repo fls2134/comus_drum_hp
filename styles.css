@@ -995,3 +995,226 @@ ol {
     transform: none;
   }
 }
+
+#play {
+  scroll-margin-top: var(--header-h);
+}
+
+.play-stage {
+  margin-top: 2.25rem;
+  background: #fffdf8;
+  border: 1px solid #33221a;
+  overflow: hidden;
+}
+
+.play-stage .app-header {
+  display: grid;
+  grid-template-columns: 4.25rem 4.25rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    "beat ts title playbtn"
+    "file file file bpm";
+  gap: 0.75rem 0.9rem;
+  align-items: center;
+  padding: 1rem 1.15rem 0.9rem;
+  background: #fffdf8;
+  border-bottom: 1px solid #33221a;
+}
+
+.play-stage .beat {
+  grid-area: beat;
+  height: 3.25rem;
+  border-radius: 4px;
+  background: #221a16;
+  color: #fff;
+  font-size: 1.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.play-stage .ts {
+  grid-area: ts;
+  font: 700 1.7rem Georgia, serif;
+  color: #221a16;
+}
+
+.play-stage .title {
+  grid-area: title;
+  min-width: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #221a16;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.play-stage .file {
+  grid-area: file;
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 2.4rem 0 0.95rem;
+  border: 1px solid #33221a;
+  border-radius: 999px;
+  background-color: #fff;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #221a16 50%),
+    linear-gradient(135deg, #221a16 50%, transparent 50%);
+  background-position:
+    calc(100% - 1.15rem) calc(50% - 2px),
+    calc(100% - 0.75rem) calc(50% - 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  color: #221a16;
+  font: 700 1rem "Segoe UI", "Malgun Gothic", sans-serif;
+  appearance: none;
+  cursor: pointer;
+}
+
+.play-stage .play {
+  grid-area: playbtn;
+  height: 2.75rem;
+  min-width: 6.5rem;
+  padding: 0 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: #221a16;
+  color: #fff;
+  font: 700 1rem "Segoe UI", "Malgun Gothic", sans-serif;
+  cursor: pointer;
+}
+
+.play-stage .play:hover {
+  background: #3a2d26;
+}
+
+.play-stage .play.playing {
+  background: #c0392b;
+}
+
+.play-stage .play:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.play-stage .bpm {
+  grid-area: bpm;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.7rem;
+  color: #66554a;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.play-stage .bpm-opts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.play-stage .bpm-opts button {
+  min-width: 2.7rem;
+  height: 2.35rem;
+  padding: 0 0.7rem;
+  border: 1px solid #33221a;
+  border-radius: 999px;
+  background: #fff;
+  color: #221a16;
+  font: 700 0.95rem "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+
+.play-stage .bpm-opts button:hover {
+  background: #f1e9df;
+}
+
+.play-stage .bpm-opts button.active {
+  background: #221a16;
+  color: #fff;
+}
+
+#play #sheet-container {
+  height: min(68vh, 720px);
+  min-height: 22rem;
+  overflow: auto;
+  background: #fff;
+  scrollbar-width: none;
+}
+
+#play #sheet-container::-webkit-scrollbar {
+  display: none;
+}
+
+#play #output {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  background: #fff;
+  overflow: hidden;
+}
+
+#play #output svg {
+  display: block;
+  background: #fff;
+}
+
+#play .playback-bar {
+  position: absolute;
+  left: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: #1687ff;
+  box-shadow: 0 0 4px rgba(22, 135, 255, 0.55);
+  pointer-events: none;
+  z-index: 8;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+#play .sheet-message {
+  padding: 3.5rem 1.25rem;
+  text-align: center;
+  color: #66554a;
+  font: 600 1.15rem "Segoe UI", "Malgun Gothic", sans-serif;
+}
+
+#play .note-playing,
+#play .note-playing * {
+  fill: #ff0000 !important;
+  stroke: #e74c3c !important;
+}
+
+#play .open-hi-hat-marker,
+#play .open-hi-hat-marker * {
+  fill: none !important;
+}
+
+@media (max-width: 720px) {
+  .play-stage .app-header {
+    grid-template-columns: 3.4rem 3.4rem minmax(0, 1fr);
+    grid-template-areas:
+      "beat ts title"
+      "file file file"
+      "playbtn playbtn playbtn"
+      "bpm bpm bpm";
+  }
+
+  .play-stage .title {
+    font-size: 1.05rem;
+  }
+
+  .play-stage .play {
+    justify-self: start;
+  }
+
+  .play-stage .bpm,
+  .play-stage .bpm-opts {
+    justify-content: flex-start;
+  }
+}
